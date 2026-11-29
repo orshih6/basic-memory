@@ -7,6 +7,13 @@ split into separate tools. It also adds moves between projects, serves the bundl
 skills over MCP, and fixes a crash that stopped some Windows installs from starting.
 Restart MCP clients after upgrading so they load the new tool list.
 
+**Breaking for 1.0 installs.** 1.0 auto-updates in the background and only holds back
+major versions, so most `uv tool` and Homebrew installs will move to 1.1 on their own,
+and `uvx` configs pick it up on their next run. Before that happens, update MCP client
+allowlists, agent instructions and hooks that name `bm_project` or `bm_schema`; see
+the list below and `bm man tools-migration`. From 1.1 on, background updates install
+patch releases only and announce minor and major releases for `bm update` (#2164).
+
 ### Breaking Changes
 
 - **`bm_project` is split into three tools.** `bm_project(command="list")` becomes
